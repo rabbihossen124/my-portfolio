@@ -6,7 +6,7 @@ import {
   GraduationCapIcon,
   EyeIcon,
   FileIcon,
-  SparklesIcon,
+  BriefcaseIcon,
   ExternalLinkIcon,
 } from "./Icons";
 
@@ -87,7 +87,7 @@ export const Resume = () => {
             </div>
 
             <div className="mt-8 pt-6 border-t border-white/10 flex items-center gap-3 text-xs text-slate-400">
-              <SparklesIcon size={16} className="text-sky-400 shrink-0" />
+              <BriefcaseIcon size={16} className="text-sky-400 shrink-0" />
               <span>Actively seeking Full Stack Developer roles, internships &amp; open collaborations.</span>
             </div>
           </div>

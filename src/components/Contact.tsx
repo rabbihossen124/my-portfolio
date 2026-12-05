@@ -358,9 +358,6 @@ export const Contact = () => {
                   <p className="text-slate-300">
                     Thank you! Your message has been sent to <strong className="text-white">{personal.email}</strong>.
                   </p>
-                  <p className="text-xs text-emerald-400/80 mt-1">
-                    (Note: When sending the first message via FormSubmit, click the one-time activation link sent to your Gmail inbox to confirm delivery.)
-                  </p>
                 </div>
               </div>
             )}

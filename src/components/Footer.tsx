@@ -1,7 +1,8 @@
 import React from "react";
+import Image from "next/image";
+import personalPhoto from "@/assat/photo-1.png";
 import { portfolioData } from "@/data/portfolioData";
 import {
-  CodeWindowIcon,
   GitHubIcon,
   LinkedInIcon,
   TwitterIcon,
@@ -17,10 +18,19 @@ export const Footer = () => {
     <footer className="bg-[#04060a] border-t border-white/10 pt-16 pb-12 text-slate-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-10">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-10 border-b border-white/10">
-          {/* Brand with SVG Window Logo */}
+          {/* Brand with Personal Photo Logo */}
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/30 text-sky-400 flex items-center justify-center shrink-0" title="Developer Portfolio">
-              <CodeWindowIcon size={20} />
+            <div
+              className="relative w-10 h-10 rounded-full overflow-hidden border-2 border-sky-400/60 shadow-[0_0_10px_rgba(56,189,248,0.3)] shrink-0 bg-slate-900"
+              title={personal.name}
+            >
+              <Image
+                src={personalPhoto}
+                alt={personal.name}
+                className="object-cover object-top w-full h-full"
+                width={40}
+                height={40}
+              />
             </div>
             <div className="flex flex-col">
               <span className="text-base font-bold text-white">{personal.name}</span>

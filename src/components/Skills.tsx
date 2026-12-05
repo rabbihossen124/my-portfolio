@@ -1,22 +1,6 @@
 import React from "react";
 import { portfolioData, SkillItem } from "@/data/portfolioData";
-import {
-  CodeWindowIcon,
-  GlobeIcon,
-  TerminalIcon,
-  GitHubIcon,
-  SparklesIcon,
-} from "./Icons";
-
-// Helper to render appropriate icon for each tech
-const getSkillIcon = (name: string) => {
-  const lower = name.toLowerCase();
-  if (lower.includes("github") || lower.includes("git")) return <GitHubIcon size={18} />;
-  if (lower.includes("react") || lower.includes("next") || lower.includes("state")) return <SparklesIcon size={18} />;
-  if (lower.includes("api") || lower.includes("rest") || lower.includes("web")) return <GlobeIcon size={18} />;
-  if (lower.includes("devtools") || lower.includes("terminal") || lower.includes("npm")) return <TerminalIcon size={18} />;
-  return <CodeWindowIcon size={18} />;
-};
+import { SkillLogo } from "./SkillIcons";
 
 export const Skills = () => {
   const { skills } = portfolioData;
@@ -55,8 +39,8 @@ export const Skills = () => {
                       key={skill.name}
                       className="group flex items-center gap-3.5 p-4 rounded-xl bg-slate-900/60 border border-white/10 backdrop-blur-sm transition-all duration-200 hover:bg-slate-900/90 hover:border-sky-500/40 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/40 cursor-default"
                     >
-                      <div className="w-9 h-9 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 shrink-0 transition-all duration-200 group-hover:bg-sky-500/20 group-hover:text-white group-hover:border-sky-500/40">
-                        {getSkillIcon(skill.name)}
+                      <div className="w-10 h-10 rounded-lg bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0 transition-all duration-200 group-hover:bg-white/[0.08] group-hover:border-sky-500/40 group-hover:scale-105">
+                        <SkillLogo name={skill.name} size={22} />
                       </div>
                       <div className="flex flex-col">
                         <span className="text-sm font-semibold text-white">{skill.name}</span>
@@ -71,10 +55,6 @@ export const Skills = () => {
               </div>
             );
           })}
-
-          <div className="text-center text-xs text-slate-500 mt-4 p-3 bg-white/[0.02] border border-dashed border-white/10 rounded-xl">
-            💡 All technologies and categories are defined in <code className="text-sky-300">src/data/portfolioData.ts</code>. You can customize, add, or reorganize skills anytime.
-          </div>
         </div>
       </div>
     </section>

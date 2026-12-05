@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { portfolioData, ProjectItem } from "@/data/portfolioData";
-import { ExternalLinkIcon, GitHubIcon, CodeWindowIcon } from "./Icons";
+import { ExternalLinkIcon, GitHubIcon } from "./Icons";
 
 export const Projects = () => {
   const { projects } = portfolioData;
@@ -134,17 +134,6 @@ export const Projects = () => {
               </div>
             </article>
           ))}
-        </div>
-
-        {/* Guide banner for adding projects */}
-        <div className="mt-12 p-5 bg-slate-900/40 border border-dashed border-white/15 rounded-2xl flex items-center justify-between gap-4 flex-col sm:flex-row">
-          <div className="flex items-center gap-3">
-            <CodeWindowIcon size={22} className="text-sky-400 shrink-0" />
-            <p className="text-xs sm:text-sm text-slate-400">
-              <strong className="text-white">Customizing Projects:</strong> Add your own live URLs, GitHub repos, and details in{" "}
-              <code className="text-sky-300">src/data/portfolioData.ts</code>.
-            </p>
-          </div>
         </div>
       </div>
     </section>

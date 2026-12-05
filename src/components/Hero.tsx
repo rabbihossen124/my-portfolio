@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import personalPhoto from "@/assat/photo-1.png";
 import { portfolioData } from "@/data/portfolioData";
-import { ArrowUpRightIcon, DownloadIcon, SparklesIcon, CodeWindowIcon } from "./Icons";
+import { ArrowUpRightIcon, DownloadIcon, TerminalIcon, CodeWindowIcon } from "./Icons";
 
 export const Hero = () => {
   const { personal } = portfolioData;
@@ -32,7 +32,7 @@ export const Hero = () => {
           )}
 
           <div className="flex items-center gap-2 text-lg font-semibold text-sky-400 tracking-wide mb-3">
-            <SparklesIcon size={18} />
+            <TerminalIcon size={18} />
             <span>Hello, world</span>
           </div>
 
