@@ -117,12 +117,12 @@ export const portfolioData: PortfolioData = {
     // REPLACE WITH YOUR FULL NAME
     name: "Rabbi",
     // YOUR PRIMARY PROFESSIONAL TITLE
-    role: "Frontend Developer",
+    role: "Full Stack Developer",
     // HERO HEADLINE
     headline: "Building modern, responsive, and performance-driven web experiences.",
     // CONCISE ELEVATOR PITCH
     shortBio:
-      "Passionate and detail-oriented Frontend Developer with strong expertise in React.js, Next.js, and modern JavaScript. Dedicated to developing responsive, accessible, and high-performance web applications while continuously learning and contributing to scalable real-world digital solutions.",
+      "Motivated Full Stack Developer skilled in React.js, Next.js, JavaScript, TypeScript, Node.js, Express.js, and MongoDB. Eager to build scalable web applications, solve problems, and contribute to a professional development team.",
     // YOUR LOCATION (e.g., San Francisco, CA / London, UK / Remote)
     location: "Jashore, Bangladesh",
     // YOUR PROFESSIONAL CONTACT EMAIL
@@ -132,34 +132,34 @@ export const portfolioData: PortfolioData = {
     availability: {
       isAvailable: true,
       statusText: "Available for select opportunities",
-      helperNote: "Open for Frontend Developer positions & collaborations",
+      helperNote: "Open for Full Stack Developer positions & collaborations",
     },
     // YOUR ACTUAL SOCIAL AND REPOSITORY PROFILES
     socialLinks: {
       github: "https://github.com/rabbihossen124",
-      linkedin: "https://linkedin.com/in/rabbi124",
+      linkedin: "https://www.linkedin.com/in/rabbi124/",
       twitter: "https://x.com/Rabbi397131",
       email: "mailto:mrrabbi522@gmail.com",
     },
   },
 
   about: {
-    introHeading: "Focused on crafting high-quality web solutions with precision & care.",
+    introHeading: "Focused on crafting scalable full-stack web solutions with precision & care.",
     bioParagraphs: [
-      "Hi! I'm Rabbi, a Frontend Developer dedicated to engineering reliable, accessible, and visually refined web interfaces. I bridge the gap between design vision and technical implementation, ensuring every product feels responsive and seamless.",
-      "My development workflow emphasizes clean component architecture, semantic HTML, modern CSS practices, and robust TypeScript code. I value writing maintainable code that scales gracefully as projects grow.",
-      "Whether developing customer-facing interfaces, optimizing Core Web Vitals, or integrating full-stack APIs, I love building applications that deliver real value to users.",
+      "Hi! I'm MD Rabbi, a Full Stack Developer dedicated to engineering reliable, accessible, and scalable web applications. I work across both frontend interfaces and backend APIs using React.js, Next.js, Node.js, Express.js, and MongoDB.",
+      "My development workflow emphasizes clean component architecture, semantic HTML, Tailwind CSS, robust TypeScript code, and secure authentication with JWT and BetterAuth.",
+      "Whether building responsive user interfaces, designing RESTful APIs, or integrating full-stack e-commerce and ordering systems, I love building applications that deliver real value to users.",
     ],
     quickStats: [
-      { label: "Core Focus", value: "Frontend & Modern UI" },
-      { label: "Code Standard", value: "TypeScript & Next.js" },
-      { label: "Design System", value: "Tailwind CSS & Responsive" },
+      { label: "Core Focus", value: "Full Stack Web Apps" },
+      { label: "Frontend", value: "React, Next.js & TypeScript" },
+      { label: "Backend & DB", value: "Node.js, Express & MongoDB" },
       { label: "Status", value: "Open to Collaborations" },
     ],
     details: {
       location: "Jashore, Bangladesh",
       education: "Diploma in Computer Science & Technology (CST) at Satkhira Polytechnic Institute (8th Semester)",
-      careerGoals: "Seeking Frontend Developer opportunities and collaborations",
+      careerGoals: "Seeking Full Stack Developer opportunities and collaborations",
       languages: "Bengali (Native), English (Professional)",
     },
     principles: [
@@ -252,17 +252,32 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "project-3",
-      title: "Organic Food — Pure & Natural Agro E-Commerce",
+      title: "OrganicFood — Organic Food E-commerce Platform",
       summary:
-        "A responsive agro-food & organic product web application with seasonal mega combo showcase, dynamic product catalog, and direct WhatsApp ordering.",
+        "A full-stack organic food e-commerce platform with JWT authentication, role-based authorization, dynamic search & filtering, cart, checkout, and order management.",
       description:
-        "Designed and built for 100% pure & natural agricultural products. Features localized Bengali interface, festive winter combo promotions (শীতের পিঠা উৎসব ও মেগা কম্বো প্যাক), interactive product showcases, and seamless direct WhatsApp ordering integration.",
-      tags: ["Next.js", "React", "Tailwind CSS", "JavaScript"],
+        "Developed a full-stack organic food e-commerce platform with secure JWT-based authentication and role-based user authorization. Implemented dynamic product listings, product search and filtering, shopping cart, checkout system, customer order management, and responsive UI integrated via REST APIs.",
+      tags: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "JWT"],
       imageUrl: "/projects/organicfood.jpg",
-      demoUrl: "https://organicfood-rho.vercel.app",
-      githubUrl: "https://github.com/rabbihossen124",
+      demoUrl: "https://organicfood-rho.vercel.app/",
+      githubUrl: "https://github.com/rabbihossen124/organic-client",
       featured: true,
       accentColor: "#10b981",
+      status: "Live Demo",
+    },
+    {
+      id: "project-4",
+      title: "PizzaHub — Pizza Ordering Platform",
+      summary:
+        "A modern full-stack pizza ordering platform featuring dynamic pizza menu, product details, shopping cart, online ordering, user dashboard, and order management.",
+      description:
+        "Developed a modern and responsive pizza ordering platform with secure user authentication using BetterAuth and JWT, dynamic pizza menu, product details, shopping cart, online ordering system, user dashboard, and order management across desktop and mobile devices.",
+      tags: ["Next.js", "React.js", "JavaScript", "Tailwind CSS", "Node.js", "MongoDB", "BetterAuth", "JWT"],
+      imageUrl: "/projects/pizzahub.png",
+      demoUrl: "https://pizzahub-orcin.vercel.app/",
+      githubUrl: "https://github.com/rabbihossen124/PizzaHub",
+      featured: true,
+      accentColor: "#f43f5e",
       status: "Live Demo",
     },
   ],
@@ -272,7 +287,7 @@ export const portfolioData: PortfolioData = {
     previewImagePath: "/resume-preview.png",
     hasResumePdf: true,
     summary:
-      "Passionate and detail-oriented Frontend Developer with strong expertise in React.js, Next.js, and modern JavaScript. Dedicated to developing responsive, accessible, and high-performance web applications while continuously learning and contributing to scalable real-world digital solutions.",
+      "Motivated Full Stack Developer skilled in React.js, Next.js, JavaScript, TypeScript, Node.js, Express.js, and MongoDB. Eager to build scalable web applications, solve problems, and contribute to a professional development team.",
     experience: [],
     education: [
       {
@@ -280,7 +295,7 @@ export const portfolioData: PortfolioData = {
         institution: "Satkhira Polytechnic Institute",
         period: "2023 – Present (8th Semester)",
         details:
-          "Studying Computer Science and Technology with a strong focus on Frontend Development, React.js, Next.js App Router, modern JavaScript, Tailwind CSS, RESTful APIs, and database fundamentals.",
+          "Studying Computer Science and Technology with a strong focus on Full Stack Web Development using React.js, Next.js App Router, TypeScript, Node.js, Express.js, MongoDB, and RESTful APIs.",
       },
     ],
     certifications: [],

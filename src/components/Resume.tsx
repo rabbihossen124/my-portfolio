@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import { portfolioData } from "@/data/portfolioData";
 import { AnimatedDownloadButton } from "./AnimatedDownloadButton";
@@ -14,14 +12,6 @@ import {
 
 export const Resume = () => {
   const { resume, personal } = portfolioData;
-  const [showHelper, setShowHelper] = useState(false);
-
-  const handleDownloadClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!resume.hasResumePdf) {
-      e.preventDefault();
-      setShowHelper(true);
-    }
-  };
 
   return (
     <section id="resume" className="py-20 sm:py-28 relative">
@@ -56,7 +46,7 @@ export const Resume = () => {
 
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-400">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  Frontend Developer
+                  Full Stack Developer
                 </span>
               </div>
 
@@ -75,14 +65,14 @@ export const Resume = () => {
 
                   <div className="pt-4 border-t border-white/10 flex flex-wrap gap-2">
                     {[
-                      "Frontend Development",
+                      "Full Stack Development",
                       "JavaScript (ES6+)",
                       "TypeScript",
                       "React.js",
                       "Next.js App Router",
                       "Tailwind CSS",
-                      "RESTful APIs",
-                      "MongoDB",
+                      "Node.js & Express.js",
+                      "MongoDB & REST APIs",
                     ].map((tag) => (
                       <span
                         key={tag}
@@ -98,7 +88,7 @@ export const Resume = () => {
 
             <div className="mt-8 pt-6 border-t border-white/10 flex items-center gap-3 text-xs text-slate-400">
               <SparklesIcon size={16} className="text-sky-400 shrink-0" />
-              <span>Actively seeking Frontend Developer roles, internships &amp; open collaborations.</span>
+              <span>Actively seeking Full Stack Developer roles, internships &amp; open collaborations.</span>
             </div>
           </div>
 
@@ -138,7 +128,7 @@ export const Resume = () => {
                     <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
                       <Image
                         src={resume.previewImagePath}
-                        alt="Rabbi - Frontend Developer Resume Preview"
+                        alt="MD Rabbi - Full Stack Developer Resume Preview"
                         fill
                         className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                         sizes="(max-width: 768px) 100vw, 50vw"
@@ -156,7 +146,7 @@ export const Resume = () => {
                     </div>
 
                     <div className="px-4 py-2 bg-slate-950/90 border-t border-white/5 flex items-center justify-between text-xs text-slate-400">
-                      <span className="font-mono text-[11px] text-sky-400">Rabbi — Frontend Developer</span>
+                      <span className="font-mono text-[11px] text-sky-400">MD Rabbi — Full Stack Developer</span>
                       <span className="flex items-center gap-1 text-[11px] hover:text-white">
                         <span>Preview</span>
                         <ExternalLinkIcon size={12} />
@@ -208,12 +198,12 @@ export const Resume = () => {
                 {/* Animated Download Button from Uiverse.io */}
                 <AnimatedDownloadButton
                   downloadUrl={resume.pdfPath}
-                  fileName="Rabbi_Frontend_Developer_Resume.pdf"
+                  fileName="MD_Rabbi_Full_Stack_Developer_Resume.pdf"
                   className="w-full sm:w-auto"
                 />
               </div>
 
-              {(!resume.hasResumePdf || showHelper) && (
+              {!resume.hasResumePdf && (
                 <div className="p-3 rounded-xl bg-white/[0.03] border border-dashed border-white/10 text-xs text-slate-400 leading-relaxed">
                   <strong className="text-white">📄 PDF Notice:</strong> Place your resume PDF at <code className="text-sky-300">public/resume.pdf</code> and set <code className="text-sky-300">hasResumePdf: true</code> in <code className="text-sky-300">src/data/portfolioData.ts</code>.
                 </div>
