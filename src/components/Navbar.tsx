@@ -3,13 +3,24 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import personalPhoto from "@/assat/photo-1.png";
 import { portfolioData } from "@/data/portfolioData";
 import { MenuIcon, CloseIcon, MailIcon } from "./Icons";
 
+const navLinks = [
+  { label: "Home", href: "#hero" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills" },
+  { label: "Projects", href: "#projects" },
+  { label: "Resume", href: "#resume" },
+  { label: "Contact", href: "#contact" },
+];
+
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("hero");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,6 +29,29 @@ export const Navbar = () => {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Track active section while scrolling
+  useEffect(() => {
+    const sectionIds = navLinks.map((link) => link.href.replace("#", ""));
+    const observers: IntersectionObserver[] = [];
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setActiveSection(id);
+          }
+        },
+        { rootMargin: "-35% 0px -55% 0px", threshold: 0.01 }
+      );
+      observer.observe(el);
+      observers.push(observer);
+    });
+
+    return () => observers.forEach((observer) => observer.disconnect());
   }, []);
 
   // Close mobile menu on Esc key
@@ -30,15 +64,6 @@ export const Navbar = () => {
     }
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [mobileMenuOpen]);
-
-  const navLinks = [
-    { label: "Home", href: "#hero" },
-    { label: "About", href: "#about" },
-    { label: "Skills", href: "#skills" },
-    { label: "Projects", href: "#projects" },
-    { label: "Resume", href: "#resume" },
-    { label: "Contact", href: "#contact" },
-  ];
 
   return (
     <header
@@ -72,25 +97,35 @@ export const Navbar = () => {
             <span className="text-base font-bold tracking-tight text-white">
               {portfolioData.personal.name}
             </span>
-            <span className="text-[11px] font-semibold text-sky-400 tracking-wider uppercase">
-              {portfolioData.personal.role}
-            </span>
           </div>
         </Link>
 
         {/* Desktop Navigation Links */}
         <nav aria-label="Main Navigation">
           <ul className="hidden md:flex items-center gap-8 list-none m-0 p-0">
-            {navLinks.map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  className="relative text-sm font-medium text-slate-400 hover:text-white transition-colors duration-200 py-1.5 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-sky-400 after:transition-all after:duration-300 hover:after:w-full"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {navLinks.map((item) => {
+              const id = item.href.replace("#", "");
+              const isActive = activeSection === id;
+              return (
+                <li key={item.label} className="relative">
+                  <a
+                    href={item.href}
+                    className={`relative text-sm font-medium transition-colors duration-200 py-1.5 inline-block ${
+                      isActive ? "text-white" : "text-slate-400 hover:text-white"
+                    }`}
+                  >
+                    {item.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbar-active-indicator"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute left-0 right-0 bottom-0 h-0.5 bg-sky-400 rounded-full"
+                      />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 

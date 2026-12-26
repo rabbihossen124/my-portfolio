@@ -10,8 +10,8 @@ interface AnimatedDownloadButtonProps {
 }
 
 export const AnimatedDownloadButton: React.FC<AnimatedDownloadButtonProps> = ({
-  downloadUrl = "/resume.pdf",
-  fileName = "Rabbi_Frontend_Developer_Resume.pdf",
+  downloadUrl = "/resume.pdf?v=2",
+  fileName = "MD_Rabbi_Full_Stack_Developer_Resume.pdf",
   className = "",
 }) => {
   const [isChecked, setIsChecked] = useState(false);

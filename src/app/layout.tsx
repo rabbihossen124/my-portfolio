@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { portfolioData } from "@/data/portfolioData";
+import { MotionProvider, ScrollProgressBar } from "@/components/MotionPrimitives";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -69,7 +70,12 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <MotionProvider>
+          <ScrollProgressBar />
+          {children}
+        </MotionProvider>
+      </body>
     </html>
   );
 }

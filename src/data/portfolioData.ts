@@ -12,6 +12,7 @@
 export interface ProjectItem {
   id: string;
   title: string;
+  category?: "Full Stack" | "Frontend";
   summary: string;
   description: string;
   tags: string[];
@@ -114,27 +115,19 @@ export interface PortfolioData {
 
 export const portfolioData: PortfolioData = {
   personal: {
-    // REPLACE WITH YOUR FULL NAME
     name: "Rabbi",
-    // YOUR PRIMARY PROFESSIONAL TITLE
     role: "Full Stack Developer",
-    // HERO HEADLINE
     headline: "Building modern, responsive, and performance-driven web experiences.",
-    // CONCISE ELEVATOR PITCH
     shortBio:
       "Motivated Full Stack Developer skilled in React.js, Next.js, JavaScript, TypeScript, Node.js, Express.js, and MongoDB. Eager to build scalable web applications, solve problems, and contribute to a professional development team.",
-    // YOUR LOCATION (e.g., San Francisco, CA / London, UK / Remote)
     location: "Jashore, Bangladesh",
-    // YOUR PROFESSIONAL CONTACT EMAIL
     email: "mrrabbi522@gmail.com",
     phone: "+880 1601028576",
-    // AVAILABILITY BADGE (Set `isAvailable` to false when you're not accepting new work)
     availability: {
       isAvailable: true,
       statusText: "Available for select opportunities",
       helperNote: "Open for Full Stack Developer positions & collaborations",
     },
-    // YOUR ACTUAL SOCIAL AND REPOSITORY PROFILES
     socialLinks: {
       github: "https://github.com/rabbihossen124",
       linkedin: "https://www.linkedin.com/in/rabbi124/",
@@ -223,6 +216,7 @@ export const portfolioData: PortfolioData = {
     {
       id: "project-1",
       title: "FitLog — Workout Library & Gym Companion",
+      category: "Frontend",
       summary:
         "A dark-themed fitness companion and workout planner to browse lift libraries, create personalized routines, and track daily sets.",
       description:
@@ -238,6 +232,7 @@ export const portfolioData: PortfolioData = {
     {
       id: "project-2",
       title: "DevStack — Interactive Tech Stack Builder",
+      category: "Frontend",
       summary:
         "An interactive developer utility to explore web technologies, assemble customized project stacks, and manage dev toolchains in real time.",
       description:
@@ -253,6 +248,7 @@ export const portfolioData: PortfolioData = {
     {
       id: "project-3",
       title: "OrganicFood — Organic Food E-commerce Platform",
+      category: "Full Stack",
       summary:
         "A full-stack organic food e-commerce platform with JWT authentication, role-based authorization, dynamic search & filtering, cart, checkout, and order management.",
       description:
@@ -268,6 +264,7 @@ export const portfolioData: PortfolioData = {
     {
       id: "project-4",
       title: "PizzaHub — Pizza Ordering Platform",
+      category: "Full Stack",
       summary:
         "A modern full-stack pizza ordering platform featuring dynamic pizza menu, product details, shopping cart, online ordering, user dashboard, and order management.",
       description:
@@ -283,7 +280,7 @@ export const portfolioData: PortfolioData = {
   ],
 
   resume: {
-    pdfPath: "/resume.pdf",
+    pdfPath: "/resume.pdf?v=2",
     previewImagePath: "/resume-preview.png",
     hasResumePdf: true,
     summary:
@@ -308,6 +305,6 @@ export const portfolioData: PortfolioData = {
     email: "mrrabbi522@gmail.com",
     location: "Jashore, Bangladesh",
     formNotice:
-      "This form validates inputs client-side. To receive messages in production, connect your email service (e.g., Formspree, Resend, or a Next.js API route) as documented below.",
+      "Messages sent through this form are delivered directly to my email inbox via FormSubmit.",
   },
 };

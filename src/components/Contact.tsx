@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { portfolioData } from "@/data/portfolioData";
+import { Reveal } from "./MotionPrimitives";
 import {
   MailIcon,
   MapPinIcon,
@@ -40,6 +42,17 @@ export const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.email);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   const validate = (): boolean => {
     const newErrors: FormErrors = {};
@@ -128,7 +141,7 @@ export const Contact = () => {
     <section id="contact" className="py-20 sm:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <Reveal className="text-center max-w-2xl mx-auto mb-14">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 rounded-full mb-4">
             Get in Touch
           </span>
@@ -136,11 +149,11 @@ export const Contact = () => {
             {contact.heading}
           </h2>
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed">{contact.subheading}</p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-14 items-start">
           {/* Left Column: Direct Contact Info */}
-          <div className="flex flex-col gap-6">
+          <Reveal delay={0.06} className="flex flex-col gap-6">
             <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-white/10 backdrop-blur-md flex flex-col gap-6">
               <h3 className="text-xl sm:text-2xl font-bold text-white">Contact Details</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
@@ -149,20 +162,30 @@ export const Contact = () => {
 
               <div className="flex flex-col gap-3.5">
                 {/* Email */}
-                <a
-                  href={`mailto:${personal.email}`}
-                  className="group flex items-center gap-4 p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 text-slate-200 hover:text-sky-400 hover:border-sky-500/40 hover:bg-sky-500/10 transition-all duration-200"
-                >
-                  <div className="text-sky-400 flex items-center justify-center shrink-0">
-                    <MailIcon size={20} />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Email Address</span>
-                    <span className="text-sm font-medium text-slate-200 group-hover:text-white transition-colors duration-200">
-                      {personal.email}
-                    </span>
-                  </div>
-                </a>
+                <div className="group flex items-center gap-4 p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 text-slate-200 hover:border-sky-500/40 hover:bg-sky-500/10 transition-all duration-200">
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="flex items-center gap-4 flex-1 min-w-0"
+                  >
+                    <div className="text-sky-400 flex items-center justify-center shrink-0">
+                      <MailIcon size={20} />
+                    </div>
+                    <div className="flex flex-col min-w-0">
+                      <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Email Address</span>
+                      <span className="text-sm font-medium text-slate-200 group-hover:text-white transition-colors duration-200 truncate">
+                        {personal.email}
+                      </span>
+                    </div>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-sky-300 hover:border-sky-400/40 transition-colors cursor-pointer shrink-0"
+                    title="Copy email address"
+                  >
+                    {emailCopied ? "Copied!" : "Copy"}
+                  </button>
+                </div>
 
                 {/* Location */}
                 <div className="flex items-center gap-4 p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 text-slate-200">
@@ -239,10 +262,10 @@ export const Contact = () => {
                 )}
               </div>
             </div>
-          </div>
+          </Reveal>
 
           {/* Right Column: Contact Form */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-white/10 backdrop-blur-md shadow-2xl">
+          <Reveal delay={0.12} className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-white/10 backdrop-blur-md shadow-2xl">
             <div className="mb-6">
               <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">Send a Message</h3>
               <p className="text-sm text-slate-400">
@@ -350,32 +373,48 @@ export const Contact = () => {
             </form>
 
             {/* Success Feedback Banner */}
-            {submitSuccess && (
-              <div className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 text-sm leading-relaxed mt-5 flex items-start gap-3">
-                <CheckIcon size={20} className="text-emerald-400 shrink-0 mt-0.5" />
-                <div>
-                  <h4 className="font-semibold text-emerald-400 text-base mb-1">Message Sent Successfully!</h4>
-                  <p className="text-slate-300">
-                    Thank you! Your message has been sent to <strong className="text-white">{personal.email}</strong>.
-                  </p>
-                </div>
-              </div>
-            )}
+            <AnimatePresence>
+              {submitSuccess && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25 }}
+                  className="p-5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-200 text-sm leading-relaxed mt-5 flex items-start gap-3"
+                >
+                  <CheckIcon size={20} className="text-emerald-400 shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-semibold text-emerald-400 text-base mb-1">Message Sent Successfully!</h4>
+                    <p className="text-slate-300">
+                      Thank you! Your message has been sent to <strong className="text-white">{personal.email}</strong>.
+                    </p>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Error / Fallback Banner */}
-            {submitError && (
-              <div className="p-5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-slate-200 text-sm leading-relaxed mt-5">
-                <p className="text-rose-300 font-medium mb-3">{submitError}</p>
-                <a
-                  href={fallbackMailto}
-                  className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 transition-all duration-200 shadow-sm"
+            <AnimatePresence>
+              {submitError && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.25 }}
+                  className="p-5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-slate-200 text-sm leading-relaxed mt-5"
                 >
-                  <MailIcon size={15} />
-                  <span>Send via Email Client</span>
-                </a>
-              </div>
-            )}
-          </div>
+                  <p className="text-rose-300 font-medium mb-3">{submitError}</p>
+                  <a
+                    href={fallbackMailto}
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full bg-sky-400 text-slate-950 hover:bg-sky-300 transition-all duration-200 shadow-sm"
+                  >
+                    <MailIcon size={15} />
+                    <span>Send via Email Client</span>
+                  </a>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </Reveal>
         </div>
       </div>
     </section>

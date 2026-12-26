@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { portfolioData } from "@/data/portfolioData";
 import { AnimatedDownloadButton } from "./AnimatedDownloadButton";
+import { Reveal } from "./MotionPrimitives";
 import {
   GraduationCapIcon,
   EyeIcon,
@@ -11,13 +12,14 @@ import {
 } from "./Icons";
 
 export const Resume = () => {
-  const { resume, personal } = portfolioData;
+  const { resume, personal, skills } = portfolioData;
+  const highlightedSkills = skills.items.filter((skill) => skill.highlight).slice(0, 8);
 
   return (
     <section id="resume" className="py-20 sm:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14">
+        <Reveal className="text-center max-w-2xl mx-auto mb-14">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-sky-400 bg-sky-500/10 border border-sky-500/20 rounded-full mb-4">
             Education &amp; Resume
           </span>
@@ -27,11 +29,11 @@ export const Resume = () => {
           <p className="text-base sm:text-lg text-slate-400 leading-relaxed">
             My academic foundation in Computer Science &amp; Technology, technical credentials, and downloadable CV.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {/* Education Card */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-white/10 backdrop-blur-md flex flex-col justify-between">
+          <Reveal delay={0.05} className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-white/10 backdrop-blur-md flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 mb-6">
                 <div className="flex items-center gap-3">
@@ -64,21 +66,12 @@ export const Resume = () => {
                   )}
 
                   <div className="pt-4 border-t border-white/10 flex flex-wrap gap-2">
-                    {[
-                      "Full Stack Development",
-                      "JavaScript (ES6+)",
-                      "TypeScript",
-                      "React.js",
-                      "Next.js App Router",
-                      "Tailwind CSS",
-                      "Node.js & Express.js",
-                      "MongoDB & REST APIs",
-                    ].map((tag) => (
+                    {highlightedSkills.map((skill) => (
                       <span
-                        key={tag}
+                        key={skill.name}
                         className="font-mono text-xs px-2.5 py-1 rounded-md bg-white/[0.03] border border-white/5 text-slate-400"
                       >
-                        {tag}
+                        {skill.name}
                       </span>
                     ))}
                   </div>
@@ -90,10 +83,10 @@ export const Resume = () => {
               <BriefcaseIcon size={16} className="text-sky-400 shrink-0" />
               <span>Actively seeking Full Stack Developer roles, internships &amp; open collaborations.</span>
             </div>
-          </div>
+          </Reveal>
 
           {/* Resume & CV Card with View and Download buttons */}
-          <div className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-white/10 backdrop-blur-md flex flex-col justify-between">
+          <Reveal delay={0.12} className="p-6 sm:p-8 rounded-2xl bg-slate-900/60 border border-white/10 backdrop-blur-md flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between gap-3 mb-6">
                 <div className="flex items-center gap-3">
@@ -125,12 +118,12 @@ export const Resume = () => {
                     className="group relative block w-full rounded-xl overflow-hidden border border-white/15 bg-slate-950/80 shadow-xl transition-all duration-300 hover:border-sky-400/50 hover:shadow-sky-500/20"
                     title="Click to view full PDF resume"
                   >
-                    <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-white">
                       <Image
                         src={resume.previewImagePath}
                         alt="MD Rabbi - Full Stack Developer Resume Preview"
                         fill
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                         sizes="(max-width: 768px) 100vw, 50vw"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent group-hover:from-slate-950/60 transition-colors" />
@@ -209,7 +202,7 @@ export const Resume = () => {
                 </div>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
