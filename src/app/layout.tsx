@@ -2,6 +2,12 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { portfolioData } from "@/data/portfolioData";
 import { MotionProvider, ScrollProgressBar } from "@/components/MotionPrimitives";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import {
+  StarfieldBackground,
+  CustomCursor,
+  FloatingBackToTop,
+} from "@/components/GlobalEffects";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,7 +23,10 @@ const geistMono = Geist_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#06090e",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#06090e" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -52,16 +61,21 @@ export const metadata: Metadata = {
     title: `${portfolioData.personal.name} — Portfolio`,
     description: portfolioData.personal.shortBio,
   },
-  icons: {
-    icon: "/window.svg",
-    shortcut: "/window.svg",
-    apple: "/window.svg",
-  },
   robots: {
     index: true,
     follow: true,
   },
 };
+
+const themeInitScript = `
+  try {
+    var t = localStorage.getItem('portfolio-theme');
+    if (t !== 'light') document.documentElement.classList.add('dark');
+    else document.documentElement.classList.remove('dark');
+  } catch (e) {
+    document.documentElement.classList.add('dark');
+  }
+`;
 
 export default function RootLayout({
   children,
@@ -69,12 +83,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      className={`dark ${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
-        <MotionProvider>
-          <ScrollProgressBar />
-          {children}
-        </MotionProvider>
+        <ThemeProvider>
+          <MotionProvider>
+            <ScrollProgressBar />
+            <StarfieldBackground />
+            <CustomCursor />
+            {children}
+            <FloatingBackToTop />
+          </MotionProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -226,8 +226,8 @@ export const SkillLogo: React.FC<SkillLogoProps> = ({ name, size = 22 }) => {
   // JWT
   if (lower.includes("jwt")) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2v6.5l1.8-1.8V2H12zm0 13.5V22h1.8v-4.7L12 15.5z" fill="#FFFFFF" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className="text-slate-900 dark:text-white" aria-hidden="true">
+        <path d="M12 2v6.5l1.8-1.8V2H12zm0 13.5V22h1.8v-4.7L12 15.5z" fill="currentColor" />
         <path d="M14.7 8.8L19.3 4.2 18 2.9l-4.6 4.6 1.3 1.3zm-5.4 6.4L4.7 19.8l1.3 1.3 4.6-4.6-1.3-1.3z" fill="#00F2E6" />
         <path d="M15.5 12H22v1.8h-4.7L15.5 12zM2 12h6.5l-1.8-1.8H2V12z" fill="#D63AFF" />
         <path d="M14.7 15.2l4.6 4.6 1.3-1.3-4.6-4.6-1.3 1.3zM9.3 8.8L4.7 4.2 3.4 5.5 8 10.1l1.3-1.3z" fill="#FB015B" />
@@ -238,7 +238,7 @@ export const SkillLogo: React.FC<SkillLogoProps> = ({ name, size = 22 }) => {
   // GitHub
   if (lower.includes("github")) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true">
+      <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className="text-slate-900 dark:text-white" aria-hidden="true">
         <path
           fillRule="evenodd"
           clipRule="evenodd"
@@ -288,8 +288,8 @@ export const SkillLogo: React.FC<SkillLogoProps> = ({ name, size = 22 }) => {
   // Vercel
   if (lower.includes("vercel")) {
     return (
-      <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 3.5L21.5 20h-19L12 3.5z" fill="#FFFFFF" />
+      <svg width={size} height={size} viewBox="0 0 24 24" className="text-slate-900 dark:text-white" aria-hidden="true">
+        <path d="M12 3.5L21.5 20h-19L12 3.5z" fill="currentColor" />
       </svg>
     );
   }
