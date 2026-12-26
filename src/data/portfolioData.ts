@@ -277,6 +277,22 @@ export const portfolioData: PortfolioData = {
       accentColor: "#f43f5e",
       status: "Live Demo",
     },
+    {
+      id: "project-5",
+      title: "Bechedaw.com — Community Buy & Sell Marketplace",
+      category: "Full Stack",
+      summary:
+        "A full-stack pre-owned buy & sell marketplace with role-based dashboards (Buyer, Seller, Admin), Stripe checkout, listing moderation, wishlist, and an AI shopping assistant.",
+      description:
+        "Built a full-stack community marketplace for verified pre-owned goods using Next.js, TypeScript, Tailwind CSS, Node.js, Express.js, and MongoDB. Implemented BetterAuth & JWT/JWKS authentication with role-based Buyer, Seller, and Admin dashboards, advanced search/filter/sort/pagination, wishlist, Stripe payments with server-side verification, order lifecycle tracking, verified reviews, and a Google Gemini AI shopping assistant.",
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "BetterAuth", "Stripe", "Gemini AI"],
+      imageUrl: "/projects/bechedaw.png",
+      demoUrl: "https://bechedawcom.vercel.app/",
+      githubUrl: "https://github.com/rabbihossen124/Bechedaw",
+      featured: true,
+      accentColor: "#f97316",
+      status: "Live Demo",
+    },
   ],
 
   resume: {
