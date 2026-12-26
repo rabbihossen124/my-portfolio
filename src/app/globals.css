@@ -131,17 +131,79 @@ body::before {
 }
 
 .animate-float-slow {
-  animation: floatSlow 6s ease-in-out infinite;
+  animation: floatSlow 5s ease-in-out infinite;
 }
 
 .animate-glow-pulse {
-  animation: glowPulse 6s ease-in-out infinite;
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+/* Orbital Skills Animations */
+@keyframes orbitCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-ring-cw {
+  animation: orbitCw var(--orbit-duration, 30s) linear infinite;
+}
+
+.orbit-ring-ccw {
+  animation: orbitCcw var(--orbit-duration, 36s) linear infinite;
+}
+
+.orbit-ring-cw .orbit-counter {
+  animation: orbitCcw var(--orbit-duration, 30s) linear infinite;
+}
+
+.orbit-ring-ccw .orbit-counter {
+  animation: orbitCw var(--orbit-duration, 36s) linear infinite;
+}
+
+.orbit-stage[data-paused="true"] .orbit-ring-cw,
+.orbit-stage[data-paused="true"] .orbit-ring-ccw,
+.orbit-stage[data-paused="true"] .orbit-counter,
+.orbit-ring-cw:hover,
+.orbit-ring-cw:hover .orbit-counter,
+.orbit-ring-ccw:hover,
+.orbit-ring-ccw:hover .orbit-counter {
+  animation-play-state: paused;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 18s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-glow-pulse,
-  .animate-pulse-ring::after {
+  .animate-pulse-ring::after,
+  .orbit-ring-cw,
+  .orbit-ring-ccw,
+  .orbit-counter,
+  .animate-spin-slow {
     animation: none;
   }
 }

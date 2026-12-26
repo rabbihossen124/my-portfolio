@@ -198,67 +198,79 @@ export const Contact = () => {
                   </div>
                 </div>
 
-                {/* GitHub */}
-                {personal.socialLinks.github && (
-                  <a
-                    href={personal.socialLinks.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 text-slate-200 hover:text-sky-400 hover:border-sky-500/40 hover:bg-sky-500/10 transition-all duration-200"
-                  >
-                    <div className="text-sky-400 flex items-center justify-center shrink-0">
-                      <GitHubIcon size={20} />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">GitHub</span>
-                      <span className="text-sm font-medium text-slate-200 group-hover:text-white transition-colors duration-200">
-                        {personal.socialLinks.github.replace(/https?:\/\/(www\.)?github\.com\/?/, "@")}
-                      </span>
-                    </div>
-                    <ExternalLinkIcon size={14} className="ml-auto opacity-40 group-hover:opacity-100 transition-opacity" />
-                  </a>
-                )}
+                {/* Social Profiles (Clean Logo + Name Cards, No Usernames) */}
+                {(personal.socialLinks.github ||
+                  personal.socialLinks.linkedin ||
+                  personal.socialLinks.twitter) && (
+                  <div className="pt-2">
+                    <span className="block text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-3">
+                      Social Profiles
+                    </span>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      {personal.socialLinks.github && (
+                        <a
+                          href={personal.socialLinks.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center justify-between sm:justify-center gap-2.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-200 hover:text-white hover:border-sky-400/50 hover:bg-sky-500/10 hover:-translate-y-0.5 transition-all duration-200"
+                          aria-label="Visit GitHub Profile"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-white group-hover:text-sky-400 group-hover:border-sky-400/40 transition-colors">
+                              <GitHubIcon size={17} />
+                            </span>
+                            <span className="text-sm font-semibold">GitHub</span>
+                          </div>
+                          <ExternalLinkIcon
+                            size={13}
+                            className="opacity-40 group-hover:opacity-100 group-hover:text-sky-400 transition-all sm:hidden"
+                          />
+                        </a>
+                      )}
 
-                {/* LinkedIn */}
-                {personal.socialLinks.linkedin && (
-                  <a
-                    href={personal.socialLinks.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 text-slate-200 hover:text-sky-400 hover:border-sky-500/40 hover:bg-sky-500/10 transition-all duration-200"
-                  >
-                    <div className="text-sky-400 flex items-center justify-center shrink-0">
-                      <LinkedInIcon size={20} />
-                    </div>
-                    <div className="flex flex-col">
-                      <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">LinkedIn</span>
-                      <span className="text-sm font-medium text-slate-200 group-hover:text-white transition-colors duration-200">
-                        {personal.socialLinks.linkedin.replace(/https?:\/\/(www\.)?linkedin\.com\/in\/?/, "@")}
-                      </span>
-                    </div>
-                    <ExternalLinkIcon size={14} className="ml-auto opacity-40 group-hover:opacity-100 transition-opacity" />
-                  </a>
-                )}
+                      {personal.socialLinks.linkedin && (
+                        <a
+                          href={personal.socialLinks.linkedin}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center justify-between sm:justify-center gap-2.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-200 hover:text-white hover:border-sky-400/50 hover:bg-sky-500/10 hover:-translate-y-0.5 transition-all duration-200"
+                          aria-label="Visit LinkedIn Profile"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span className="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 group-hover:bg-sky-400 group-hover:text-slate-950 transition-colors">
+                              <LinkedInIcon size={17} />
+                            </span>
+                            <span className="text-sm font-semibold">LinkedIn</span>
+                          </div>
+                          <ExternalLinkIcon
+                            size={13}
+                            className="opacity-40 group-hover:opacity-100 group-hover:text-sky-400 transition-all sm:hidden"
+                          />
+                        </a>
+                      )}
 
-                {/* Twitter / X */}
-                {personal.socialLinks.twitter && (
-                  <a
-                    href={personal.socialLinks.twitter}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center gap-4 p-3.5 sm:p-4 rounded-xl bg-white/[0.02] border border-white/10 text-slate-200 hover:text-sky-400 hover:border-sky-500/40 hover:bg-sky-500/10 transition-all duration-200"
-                  >
-                    <div className="text-sky-400 flex items-center justify-center shrink-0">
-                      <TwitterIcon size={20} />
+                      {personal.socialLinks.twitter && (
+                        <a
+                          href={personal.socialLinks.twitter}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group flex items-center justify-between sm:justify-center gap-2.5 p-3.5 rounded-xl bg-white/[0.03] border border-white/10 text-slate-200 hover:text-white hover:border-sky-400/50 hover:bg-sky-500/10 hover:-translate-y-0.5 transition-all duration-200"
+                          aria-label="Visit X Profile"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span className="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center text-slate-200 group-hover:text-sky-400 group-hover:border-sky-400/40 transition-colors">
+                              <TwitterIcon size={16} />
+                            </span>
+                            <span className="text-sm font-semibold">X</span>
+                          </div>
+                          <ExternalLinkIcon
+                            size={13}
+                            className="opacity-40 group-hover:opacity-100 group-hover:text-sky-400 transition-all sm:hidden"
+                          />
+                        </a>
+                      )}
                     </div>
-                    <div className="flex flex-col">
-                      <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">X (Twitter)</span>
-                      <span className="text-sm font-medium text-slate-200 group-hover:text-white transition-colors duration-200">
-                        {personal.socialLinks.twitter.replace(/https?:\/\/(www\.)?(x|twitter)\.com\/?/, "@")}
-                      </span>
-                    </div>
-                    <ExternalLinkIcon size={14} className="ml-auto opacity-40 group-hover:opacity-100 transition-opacity" />
-                  </a>
+                  </div>
                 )}
               </div>
             </div>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import personalPhoto from "@/assat/photo-1.png";
 import { portfolioData } from "@/data/portfolioData";
-import { ArrowUpRightIcon, DownloadIcon, TerminalIcon, CodeWindowIcon } from "./Icons";
+import { ArrowUpRightIcon, DownloadIcon, CodeWindowIcon } from "./Icons";
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 18 },
@@ -44,16 +44,8 @@ export const Hero = () => {
             </motion.div>
           )}
 
-          <motion.div
-            {...fadeUp(0.12)}
-            className="flex items-center gap-2 text-lg font-semibold text-sky-400 tracking-wide mb-3"
-          >
-            <TerminalIcon size={18} />
-            <span>Hello, world</span>
-          </motion.div>
-
           <motion.h1
-            {...fadeUp(0.18)}
+            {...fadeUp(0.12)}
             className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.15] mb-5"
           >
             Hi, I&apos;m{" "}
